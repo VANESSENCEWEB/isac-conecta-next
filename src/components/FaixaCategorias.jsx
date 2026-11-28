@@ -32,7 +32,8 @@ export default function FaixaCategorias() {
   }
 
   // "Todos" vem primeiro e não está no banco: é só o filtro desligado.
-  const todas = [{ slug: 'todos', nome: 'Todos' }, ...categorias]
+  // Para a equipe do ISAC o banco também devolve as desligadas; na vitrine elas não aparecem.
+  const todas = [{ slug: 'todos', nome: 'Todos' }, ...categorias.filter((categoria) => categoria.ativa)]
 
   return (
     <section>

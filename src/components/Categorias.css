@@ -1,0 +1,405 @@
+/* =============================================================================
+   CATEGORIAS (/categorias)
+   Veio do Equipe.css do PI (o começo da página e a parte "Categorias, etapa 9c").
+   Mudou: cada linha agora tem duas faixas (o topo, igual ao PI, e embaixo os links
+   Renomear/Apagar ou a confirmação), e entraram o formulário "Nova categoria" e a
+   linha de leitura para quem não é da equipe.
+   ============================================================================= */
+
+.equipe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--espaco-4) 16px 120px;
+}
+
+.equipe__cabeca {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-2);
+}
+
+.equipe__cabeca h1 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  color: var(--cor-texto-principal);
+}
+
+.equipe__cabeca p {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+}
+
+.equipe__olho {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* --- Categorias (etapa 9c) ------------------------------------------------- */
+.categorias-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.categoria-linha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  padding: var(--espaco-3);
+  border: 1.5px solid var(--cor-borda-padrao);
+  border-radius: var(--raio-card);
+  background: var(--cor-fundo-superficie);
+}
+
+/* A faixa de cima é a linha do PI: ícone, nome, ordem e a chave. */
+.categoria-linha__topo {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  width: 100%;
+}
+
+.categoria-linha--desligada .categoria-linha__icone {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.categoria-linha__icone {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.categoria-linha__icone--produtos { background: var(--cor-categoria-produtos-clara); }
+.categoria-linha__icone--servicos { background: var(--cor-categoria-servicos-clara); }
+.categoria-linha__icone--imoveis { background: var(--cor-categoria-imoveis-clara); }
+.categoria-linha__icone--vagas { background: var(--cor-categoria-vagas-clara); }
+.categoria-linha__icone--eventos { background: var(--cor-categoria-eventos-clara); }
+.categoria-linha__icone--comunitario { background: var(--cor-categoria-comunitario-clara); }
+.categoria-linha__icone--todos { background: var(--cor-categoria-todos); }
+
+.categoria-linha__nome {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.categoria-linha__nome span {
+  color: var(--cor-texto-secundario);
+  font-size: 0.8125rem;
+}
+
+.categoria-linha__ordem {
+  display: flex;
+  gap: 4px;
+}
+
+.categoria-linha__ordem button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--cor-borda-padrao);
+  border-radius: 50%;
+  background: var(--cor-fundo-superficie);
+  color: var(--cor-texto-principal);
+  cursor: pointer;
+}
+
+.categoria-linha__ordem button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.categoria-linha__ordem button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Chave de ligar: azul quando ligada (D18: azul = no ar), cinza quando desligada. */
+.categoria-linha__chave {
+  position: relative;
+  flex-shrink: 0;
+  width: 56px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.categoria-linha__chave span {
+  position: absolute;
+  top: 9px;
+  left: 2px;
+  width: 52px;
+  height: 26px;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-selo-encerrado-faixa);
+  transition: background 0.2s;
+}
+
+.categoria-linha__chave span::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cor-texto-inverso);
+  transition: transform 0.2s;
+}
+
+.categoria-linha__chave[aria-checked='true'] span {
+  background: var(--cor-selo-ativo-fundo);
+}
+
+.categoria-linha__chave[aria-checked='true'] span::after {
+  transform: translateX(26px);
+}
+
+.categoria-linha__chave:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.categoria-linha__ordem button:focus-visible,
+.categoria-linha__chave:focus-visible {
+  outline: 3px solid var(--cor-acao-principal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .categoria-linha__chave span,
+  .categoria-linha__chave span::after {
+    transition: none;
+  }
+}
+
+.equipe__nota {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  font-size: 0.875rem;
+}
+
+/* --- O que entrou no Next ------------------------------------------------- */
+
+.categorias {
+  max-width: 720px;
+}
+
+/* Some da tela, mas o leitor de tela lê (rótulo do campo de renomear). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Formulário "Nova categoria" */
+.categorias-nova {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  padding: var(--espaco-4);
+  border: 1.5px dashed var(--cor-borda-padrao);
+  border-radius: var(--raio-card);
+  background: var(--cor-fundo-superficie);
+}
+
+.categorias-nova .campo {
+  margin: 0;
+}
+
+.categorias-nova__linha {
+  display: flex;
+  gap: var(--espaco-2);
+}
+
+.categorias-nova__linha input {
+  flex: 1;
+  min-width: 0;
+}
+
+.categorias-nova__linha .botao {
+  flex-shrink: 0;
+}
+
+.categorias-nova__linha .botao svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Renomear: o campo ocupa o lugar do nome. */
+.categoria-linha__renomear {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-width: 0;
+}
+
+.categoria-linha__renomear input {
+  flex: 1 1 160px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 var(--espaco-3);
+  border: 1.5px solid var(--cor-borda-padrao);
+  border-radius: var(--raio-campo);
+  font: inherit;
+  background: var(--cor-fundo-superficie);
+  color: var(--cor-texto-principal);
+}
+
+.categoria-linha__renomear input:focus-visible {
+  outline: 3px solid var(--cor-acao-principal);
+  outline-offset: 1px;
+}
+
+.categoria-linha__renomear .campo__erro {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.categoria-linha__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+}
+
+/* Links "Renomear" e "Apagar", embaixo do nome (alinhados com o texto, depois do ícone). */
+.categoria-linha__acoes {
+  display: flex;
+  gap: var(--espaco-4);
+  padding-left: 60px;
+}
+
+.categoria-linha__link {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cor-acao-principal);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.categoria-linha__link--perigo {
+  color: var(--cor-status-recusado-texto);
+}
+
+.categoria-linha__link:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.categoria-linha__link:focus-visible {
+  outline: 3px solid var(--cor-acao-principal);
+  outline-offset: 2px;
+}
+
+/* Confirmação de apagar, dentro da própria linha. */
+.categoria-linha__confirmar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  padding: var(--espaco-3);
+  border-radius: var(--raio-card);
+  background: var(--cor-fundo-pagina);
+}
+
+.categoria-linha__confirmar p {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.categoria-linha__erro {
+  margin: 0;
+  padding-left: 60px;
+}
+
+/* Linha de leitura (quem não é da equipe): o card inteiro é um botão. */
+.categoria-linha--leitura {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+@media (hover: hover) {
+  .categoria-linha--leitura:hover {
+    border-color: var(--cor-acao-principal);
+    transform: translateY(-1px);
+  }
+}
+
+.categoria-linha--leitura:focus-visible {
+  outline: 3px solid var(--cor-acao-principal);
+  outline-offset: 2px;
+}
+
+.categoria-linha__seta {
+  display: grid;
+  place-items: center;
+  color: var(--cor-texto-secundario);
+}
+
+.categoria-linha__seta svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .categoria-linha--leitura {
+    transition: none;
+  }
+
+  .categoria-linha--leitura:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .categoria-linha__topo {
+    flex-wrap: wrap;
+  }
+
+  .categoria-linha__nome {
+    flex-basis: calc(100% - 64px);
+  }
+
+  .categoria-linha__ordem {
+    margin-left: 60px;
+    flex: 1;
+  }
+
+  .categorias-nova__linha {
+    flex-direction: column;
+  }
+}
