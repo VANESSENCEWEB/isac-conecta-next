@@ -2,6 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { CHAVE_ANUNCIOS } from '@/hooks/useAnuncios'
+import { chaveDosMeusAnuncios } from '@/hooks/useMeusAnuncios'
 import { classificarTexto } from '@/services/ia'
 import { criarAnuncios } from '@/services/publicar'
 import { buscarMinhaSuspensao } from '@/services/usuarios'
@@ -15,11 +16,6 @@ import { useSessaoStore } from '@/store/useSessaoStore'
 // No PI tudo isso era await direto dentro da página, com vários useState de
 // "enviando" e "erro". O useMutation já entrega isPending, error e data.
 // =============================================================================
-
-// Chave dos anúncios da própria pessoa (a tela Meus anúncios vai usar a mesma).
-export function chaveDosMeusAnuncios(pessoaId) {
-  return ['meus-anuncios', pessoaId]
-}
 
 // A suspensão da conta logada.
 // Não recebe argumentos.
