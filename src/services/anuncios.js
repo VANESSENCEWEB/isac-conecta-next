@@ -79,6 +79,34 @@ export async function listarAnuncios({ busca = '', categoria = 'todos' } = {}) {
   return converterLista(data)
 }
 
+// DESTAQUES (a terceira entidade do projeto): os anúncios com destaque_ate no futuro.
+// Veio do buscarDestaques do PI. O destaque é dado pela equipe do ISAC (no PI, tela
+// Selos e destaques); aqui o site só exibe. Só entram os que têm foto (o card é a foto).
+// Não recebe argumentos.
+// Devolve a lista, do destaque que vence por último para o que vence primeiro.
+// Lança um Error se o banco não responder.
+export async function listarDestaques() {
+  exigirBanco()
+
+  const { data, error } = await obterSupabase()
+    .from('anuncios')
+    .select(COLUNAS_DA_VITRINE)
+    .eq('status', 'ativo')
+    .gt('destaque_ate', new Date().toISOString())
+    .order('destaque_ate', { ascending: false })
+    .limit(20)
+
+  if (error) {
+    throw new Error('Não foi possível carregar os destaques. Tente de novo.')
+  }
+
+  // O card só sabe "tem destaque: sim/não"; a página mostra também até quando vale.
+  const linhas = data || []
+  return converterLista(linhas)
+    .map((anuncio, posicao) => ({ ...anuncio, destaqueAte: linhas[posicao].destaque_ate }))
+    .filter((anuncio) => anuncio.fotos.length > 0)
+}
+
 // Busca um anúncio pelo id, para a tela de detalhe.
 // Recebe o id da rota (/anuncio/<id>).
 // Devolve o anúncio, ou null se ele não existir (ou não estiver visível para quem vê).

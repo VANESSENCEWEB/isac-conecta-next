@@ -1,7 +1,13 @@
 'use client'
 
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { buscarAnuncio, buscarWhatsappConfirmado, listarAnuncios, listarSemelhantes } from '@/services/anuncios'
+import {
+  buscarAnuncio,
+  buscarWhatsappConfirmado,
+  listarAnuncios,
+  listarDestaques,
+  listarSemelhantes,
+} from '@/services/anuncios'
 
 // Começo da chave dos anúncios no cache do TanStack Query.
 // No Dia 5, depois de criar, editar ou apagar um anúncio, o useMutation invalida
@@ -20,6 +26,17 @@ export function useAnuncios({ busca = '', categoria = 'todos' } = {}) {
     queryKey: [...CHAVE_ANUNCIOS, 'lista', { busca, categoria }],
     queryFn: () => listarAnuncios({ busca, categoria }),
     placeholderData: keepPreviousData,
+  })
+}
+
+// Busca os anúncios em destaque (carrossel da vitrine e página /destaques).
+// Não recebe argumentos.
+// Devolve o resultado do useQuery. As duas telas usam a mesma chave, então a segunda
+// abre na hora, com o que a primeira já buscou.
+export function useDestaques() {
+  return useQuery({
+    queryKey: [...CHAVE_ANUNCIOS, 'destaques'],
+    queryFn: listarDestaques,
   })
 }
 

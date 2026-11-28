@@ -1,0 +1,232 @@
+/* =============================================================================
+   DESTAQUES: a seção "Em destaque" da vitrine e a página /destaques
+   A medalha dourada, o marca-texto e o "Ver todos" vieram do Vitrine.css do PI
+   (lá eram .vitrine__estrela, .vitrine__marca-texto e .vitrine__ver-todos).
+   A página e a grade são novas: no PI os destaques eram só o carrossel.
+   ============================================================================= */
+
+/* ---------- Seção da vitrine (fundo amarelo claro, como no PI) ---------- */
+.destaques-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: var(--espaco-4);
+  padding: 20px var(--espaco-4) 18px;
+  border-radius: 28px;
+  background: var(--cor-status-ajuste-fundo);
+}
+
+.destaques__cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.destaques__cabeca-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.destaques__cabeca p {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+/* "Em destaque": a estrela dentro de uma medalha dourada com brilho, e o marca-texto. */
+.destaques__titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.44px;
+}
+
+h1.destaques__titulo {
+  font-size: 32px;
+  line-height: 38px;
+}
+
+.destaques__estrela {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: var(--raio-pilula);
+  background: radial-gradient(circle at 30% 25%, #fff3c4 0%, var(--cor-destaque-selo) 55%, #e0a800 100%);
+  color: var(--cor-texto-principal);
+  box-shadow:
+    0 0 0 3px color-mix(in oklch, var(--cor-destaque-selo) 35%, transparent),
+    0 6px 14px -6px rgb(160 110 0 / 70%);
+  animation: destaques-estrela-pulsar 2.8s ease-in-out infinite;
+}
+
+.destaques__estrela svg {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+
+/* O brilho: uma faixa clara que atravessa a medalha. */
+.destaques__estrela::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 75%) 50%, transparent 60%);
+  transform: translateX(-100%);
+  animation: destaques-estrela-brilho 2.8s ease-in-out infinite;
+}
+
+.destaques__marca-texto {
+  background: linear-gradient(transparent 62%, color-mix(in oklch, var(--cor-destaque-selo) 70%, transparent) 62%);
+  padding: 0 2px;
+}
+
+@keyframes destaques-estrela-pulsar {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes destaques-estrela-brilho {
+  0%, 55% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.destaques__ver-todos {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cor-texto-link);
+  font-family: var(--fonte-texto);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.destaques__ver-todos svg {
+  width: 16px;
+  height: 16px;
+}
+
+.destaques__ver-todos:focus-visible {
+  outline: 3px solid var(--cor-acao-principal);
+  outline-offset: 3px;
+}
+
+/* ---------- Página /destaques ---------- */
+.destaques {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--espaco-5) var(--lado) var(--espaco-8);
+}
+
+.destaques__topo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.destaques__topo p {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--cor-texto-secundario);
+}
+
+.destaques .destaques-secao {
+  margin-top: 0;
+}
+
+.destaques__subtitulo {
+  margin: var(--espaco-2) 0 var(--espaco-3);
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.destaques__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espaco-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Na grade o card ocupa a coluna inteira (no carrossel ele tem largura fixa). */
+.destaques__grade .card-destaque {
+  width: 100%;
+}
+
+.destaques__prazo {
+  margin: var(--espaco-2) 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.destaques__aviso {
+  color: var(--cor-texto-secundario);
+}
+
+.destaques__vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-2);
+  padding: var(--espaco-6) var(--espaco-4);
+  border: 1.5px dashed var(--cor-borda-padrao);
+  border-radius: var(--raio-card);
+  background: var(--cor-fundo-superficie);
+  text-align: center;
+}
+
+.destaques__vazio h2 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+}
+
+.destaques__vazio p {
+  margin: 0 0 var(--espaco-2);
+  color: var(--cor-texto-secundario);
+}
+
+@media (min-width: 640px) {
+  .destaques__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .destaques__grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destaques__estrela,
+  .destaques__estrela::after {
+    animation: none;
+  }
+}

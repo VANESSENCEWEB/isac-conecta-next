@@ -2,6 +2,7 @@
 
 import CardAnuncio from './CardAnuncio.jsx'
 import FaixaCategorias from './FaixaCategorias.jsx'
+import SecaoDestaques from './SecaoDestaques.jsx'
 import { buscarCategoria } from '@/dados/categorias'
 import { useAnuncios } from '@/hooks/useAnuncios'
 import { useComPausa } from '@/hooks/useComPausa'
@@ -16,7 +17,7 @@ import './Vitrine.css'
 //     abrir um anúncio e voltar mantém o filtro, e a busca do cabeçalho filtra esta lista;
 //   • TanStack Query (useAnuncios) traz do Supabase os anúncios desses filtros.
 // No PI a Vitrine.jsx tinha 650 linhas (carrossel, bairro, ordem, paginação);
-// aqui ficou o essencial: busca, categorias e a lista.
+// aqui ficou o essencial: busca, categorias, os destaques e a lista.
 // =============================================================================
 
 // Espera um pouco depois da última tecla antes de buscar, para não consultar
@@ -60,6 +61,9 @@ export default function Vitrine() {
       </section>
 
       <FaixaCategorias />
+
+      {/* O carrossel "Em destaque" do PI. Some quando há filtro, para não brigar com a busca. */}
+      {temFiltro ? null : <SecaoDestaques />}
 
       <section className="vitrine__lista" aria-labelledby="titulo-lista" aria-busy={isFetching}>
         <h2 id="titulo-lista" className="vitrine__subtitulo">
