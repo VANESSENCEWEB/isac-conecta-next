@@ -29,3 +29,17 @@ export async function listarCategorias() {
 
   return data || []
 }
+
+// Os slugs das categorias ligadas, na ordem da vitrine (veio do PI).
+// Não recebe argumentos.
+// Devolve a lista de slugs, ou null se não deu para ler (aí a tela mostra todas).
+// Não lança erro: no Publicar, sem essa lista, a revisão só não esconde as desligadas
+// (o banco recusa uma categoria desligada de qualquer jeito).
+export async function slugsDasCategoriasLigadas() {
+  try {
+    const categorias = await listarCategorias()
+    return categorias.length ? categorias.filter((categoria) => categoria.ativa).map((categoria) => categoria.slug) : null
+  } catch {
+    return null
+  }
+}
