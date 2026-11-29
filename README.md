@@ -21,7 +21,7 @@
 
 ## 🔗 Links
 
-- **Site no ar (Vercel):** _cole aqui o link do deploy_
+- **Site no ar (Vercel):** https://isac-conecta-next.vercel.app
 - **Repositório:** https://github.com/VANESSENCEWEB/isac-conecta-next
 - **Projeto Integrador de origem (React + Vite):** https://github.com/VANESSENCEWEB/isac-conecta-pi
 
