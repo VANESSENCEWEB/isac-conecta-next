@@ -1,6 +1,7 @@
 'use client'
 
 import { useFiltrosStore } from '@/store/useFiltrosStore'
+import './OrdenarVitrine.css'
 
 export default function OrdenarVitrine() {
   const ordem = useFiltrosStore((estado) => estado.ordem)
