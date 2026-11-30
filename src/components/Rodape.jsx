@@ -1,7 +1,9 @@
 import Link from 'next/link'
+import RodapeConta from './RodapeConta.jsx'
 import './Rodape.css'
 
-// Colunas de links do rodapé. Só telas que existem neste projeto.
+// Colunas fixas de links do rodapé. Só telas que existem neste projeto.
+// A coluna "Sua conta" muda com a sessão, por isso fica no RodapeConta (Client Component).
 const COLUNAS = [
   {
     titulo: 'Explorar',
@@ -12,20 +14,11 @@ const COLUNAS = [
       { rotulo: 'Anunciar grátis', para: '/publicar' },
     ],
   },
-  {
-    titulo: 'Sua conta',
-    links: [
-      { rotulo: 'Entrar', para: '/entrar' },
-      { rotulo: 'Esqueci minha senha', para: '/recuperar-senha' },
-      { rotulo: 'Meus anúncios', para: '/meus-anuncios' },
-    ],
-  },
 ]
 
 // Rodapé de todas as páginas, adaptado do Rodape.jsx do PI (o CSS veio igual).
 // Verde da marca: a marca e a frase, as colunas de links e o aviso de responsabilidade.
-// É Server Component (não tem estado nem clique), então não precisa de 'use client'.
-// Ficaram para depois: o botão "Sair da conta" (Dia 3).
+// É Server Component: só a coluna "Sua conta" (RodapeConta) roda no navegador.
 // Não recebe propriedades. Devolve o rodapé.
 export default function Rodape() {
   return (
@@ -55,6 +48,7 @@ export default function Rodape() {
               </ul>
             </div>
           ))}
+          <RodapeConta indice={COLUNAS.length} />
         </nav>
 
         <div className="rodape__base">

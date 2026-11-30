@@ -104,11 +104,32 @@
   text-decoration: none;
 }
 
+.rodape__sair {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cor-texto-inverso);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rodape__sair:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.rodape__sair:hover,
 .rodape__coluna a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
+.rodape__sair:focus-visible,
 .rodape a:focus-visible {
   outline: 3px solid var(--cor-destaque-selo);
   outline-offset: 2px;
