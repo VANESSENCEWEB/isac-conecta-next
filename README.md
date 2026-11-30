@@ -40,7 +40,7 @@ _(a preencher pelo James: ordenar a vitrine)_
 
 ### Tauana
 
-_(a preencher pela Tauana: páginas 404, carregando e erro)_
+Páginas de 404, carregamento e erro do App Router, com tela de recuperação, skeleton acessível e estilos responsivos.
 
 ## 🔗 Links
 
