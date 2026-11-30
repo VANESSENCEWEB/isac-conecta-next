@@ -22,7 +22,8 @@ function chaveDosFavoritos(pessoaId) {
 }
 
 // Não recebe argumentos.
-// Devolve { estaFavorito(id), alternarFavorito(id), erroFavoritos }.
+// Devolve { ids, estaFavorito(id), alternarFavorito(id), erroFavoritos }.
+// ids é a lista dos anúncios salvos (a página /favoritos usa).
 export function useFavoritos() {
   const conta = useSessaoStore((estado) => estado.conta)
   const pessoaId = conta?.id || null
@@ -77,6 +78,7 @@ export function useFavoritos() {
   }
 
   return {
+    ids,
     estaFavorito,
     alternarFavorito,
     erroFavoritos: mutacao.isError ? mutacao.error.message : '',
