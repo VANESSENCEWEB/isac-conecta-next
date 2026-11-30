@@ -18,7 +18,7 @@
 ## 👩‍💻 Integrantes
 
 - **Vanessa Lima**
-- **Demetrios**
+- **Demetrius de moura**
 - **James**
 - **Tauana**
 
