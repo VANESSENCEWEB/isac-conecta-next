@@ -2,6 +2,7 @@
 
 import CardAnuncio from './CardAnuncio.jsx'
 import FaixaCategorias from './FaixaCategorias.jsx'
+import OrdenarVitrine from './OrdenarVitrine.jsx'
 import SecaoDestaques from './SecaoDestaques.jsx'
 import { buscarCategoria } from '@/dados/categorias'
 import { useAnuncios } from '@/hooks/useAnuncios'
@@ -13,7 +14,7 @@ import './Vitrine.css'
 // =============================================================================
 // VITRINE (página inicial)
 // Junta as duas bibliotecas do projeto:
-//   • Zustand (useFiltrosStore) guarda a busca e a categoria escolhida. Por ser global,
+//   • Zustand (useFiltrosStore) guarda a busca, a categoria e a ordem escolhidas. Por ser global,
 //     abrir um anúncio e voltar mantém o filtro, e a busca do cabeçalho filtra esta lista;
 //   • TanStack Query (useAnuncios) traz do Supabase os anúncios desses filtros.
 // No PI a Vitrine.jsx tinha 650 linhas (carrossel, bairro, ordem, paginação);
@@ -47,8 +48,9 @@ export default function Vitrine() {
   const buscaDigitada = useFiltrosStore((estado) => estado.busca)
   const busca = useComPausa(buscaDigitada, ESPERA_DA_BUSCA).trim()
   const categoria = useFiltrosStore((estado) => estado.categoria)
+  const ordem = useFiltrosStore((estado) => estado.ordem)
   const limparFiltros = useFiltrosStore((estado) => estado.limparFiltros)
-  const { data: anuncios, isPending, isError, error, refetch, isFetching } = useAnuncios({ busca, categoria })
+  const { data: anuncios, isPending, isError, error, refetch, isFetching } = useAnuncios({ busca, categoria, ordem })
   const { estaFavorito, alternarFavorito } = useFavoritos()
   const temFiltro = busca !== '' || categoria !== 'todos'
 
@@ -66,9 +68,12 @@ export default function Vitrine() {
       {temFiltro ? null : <SecaoDestaques />}
 
       <section className="vitrine__lista" aria-labelledby="titulo-lista" aria-busy={isFetching}>
-        <h2 id="titulo-lista" className="vitrine__subtitulo">
-          Anúncios do bairro
-        </h2>
+        <div className="vitrine__cabecalho">
+          <h2 id="titulo-lista" className="vitrine__subtitulo">
+            Anúncios do bairro
+          </h2>
+          <OrdenarVitrine />
+        </div>
 
         {isPending ? <p className="vitrine__aviso">Carregando anúncios…</p> : null}
 
