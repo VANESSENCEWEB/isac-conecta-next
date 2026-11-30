@@ -15,9 +15,32 @@
 
 </div>
 
-## 👩‍💻 Integrante
+## 👩‍💻 Integrantes
 
 - **Vanessa Lima**
+- **Demetrios**
+- **James**
+- **Tauana**
+
+## 🤝 Quem fez o quê
+
+O projeto começou individual. Com a autorização do professor, a equipe se juntou na reta final, e cada integrante implementou uma funcionalidade nova.
+
+### Vanessa Lima
+
+Base do projeto e todos os requisitos obrigatórios: login, logout, esqueci minha senha, CRUD de anúncios, CRUD de categorias, destaques, TanStack Query, Zustand, Next Router, CSS responsivo e deploy na Vercel.
+
+### Demetrios
+
+_(a preencher pelo Demetrios: página Meus favoritos)_
+
+### James
+
+_(a preencher pelo James: ordenar a vitrine)_
+
+### Tauana
+
+_(a preencher pela Tauana: páginas 404, carregando e erro)_
 
 ## 🔗 Links
 
