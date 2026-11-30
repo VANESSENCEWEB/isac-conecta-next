@@ -1,0 +1,56 @@
+.estado {
+  display: flex;
+  min-height: 55vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaco-8) var(--lado, var(--espaco-5));
+  color: var(--cor-texto-principal);
+  text-align: center;
+}
+
+.estado h1 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.estado > p:not(.estado_codigo) {
+  max-width: 32rem;
+  margin: var(--espaco-4) 0 var(--espaco-6);
+  color: var(--cor-texto-secundario);
+  line-height: 1.6;
+}
+
+.estado_codigo {
+  margin: 0 0 var(--espaco-2);
+  color: var(--cor-acao-principal);
+  font-family: var(--fonte-titulo);
+  font-size: clamp(4rem, 18vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.estado_botao {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaco-3) var(--espaco-6);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-acao-principal);
+  color: var(--cor-texto-inverso);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--transicao-botao);
+}
+
+.estado_botao:hover {
+  background: var(--cor-acao-principal-pressionado);
+}
+
+.estado_botao:focus-visible {
+  outline: 3px solid var(--cor-destaque-selo);
+  outline-offset: 3px;
+}
