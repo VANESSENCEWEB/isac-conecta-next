@@ -316,7 +316,9 @@
   font-weight: 600;
 }
 
-.meu__formulario input,
+/* O :not([type='file']) deixa de fora o campo escondido do SeletorFotos: sem ele, o width: 100%
+   esticava esse campo (absoluto) até a largura da janela e criava uma barra de rolagem horizontal. */
+.meu__formulario input:not([type='file']),
 .meu__formulario select,
 .meu__formulario textarea {
   width: 100%;
