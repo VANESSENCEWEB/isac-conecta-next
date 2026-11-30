@@ -15,16 +15,16 @@ import {
 export const CHAVE_ANUNCIOS = ['anuncios']
 
 // Busca a lista da vitrine com os filtros escolhidos.
-// Recebe { busca, categoria } (vêm do Zustand, em useFiltrosStore).
+// Recebe { busca, categoria, ordem } (vêm do Zustand, em useFiltrosStore).
 // Devolve o resultado do useQuery: { data, isPending, isError, error, refetch, isFetching }.
 // Os filtros entram na chave: cada combinação fica guardada no cache, então voltar
 // para um filtro já visto mostra a lista na hora.
 // keepPreviousData: ao trocar de filtro, a lista antiga fica na tela até a nova chegar,
 // em vez de piscar o "Carregando".
-export function useAnuncios({ busca = '', categoria = 'todos' } = {}) {
+export function useAnuncios({ busca = '', categoria = 'todos', ordem = 'recentes' } = {}) {
   return useQuery({
-    queryKey: [...CHAVE_ANUNCIOS, 'lista', { busca, categoria }],
-    queryFn: () => listarAnuncios({ busca, categoria }),
+    queryKey: [...CHAVE_ANUNCIOS, 'lista', { busca, categoria, ordem }],
+    queryFn: () => listarAnuncios({ busca, categoria, ordem }),
     placeholderData: keepPreviousData,
   })
 }

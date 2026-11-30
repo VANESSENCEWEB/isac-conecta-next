@@ -10,6 +10,8 @@ export const useFiltrosStore = create((set) => ({
   categoria: 'todos',
   // O texto da busca do cabeçalho, letra por letra (a Vitrine espera a pausa antes de consultar).
   busca: '',
+  // Ordem usada para organizar os anúncios da vitrine.
+  ordem: 'recentes',
 
   // Troca a categoria. Recebe o slug. Não devolve valor.
   escolherCategoria: (categoria) => set({ categoria }),
@@ -17,6 +19,9 @@ export const useFiltrosStore = create((set) => ({
   // Troca o texto da busca. Recebe o texto. Não devolve valor.
   mudarBusca: (busca) => set({ busca }),
 
+  // Troca a ordem dos anúncios. Recebe uma das opções da vitrine.
+  escolherOrdem: (ordem) => set({ ordem }),
+
   // Volta tudo ao começo. Não recebe argumentos. Não devolve valor.
-  limparFiltros: () => set({ categoria: 'todos', busca: '' }),
+  limparFiltros: () => set({ categoria: 'todos', busca: '', ordem: 'recentes' }),
 }))

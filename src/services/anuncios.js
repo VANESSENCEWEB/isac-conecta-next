@@ -25,6 +25,12 @@ const COLUNAS_DA_VITRINE = `
 // Quantos anúncios a vitrine traz de uma vez.
 const LIMITE_DA_VITRINE = 50
 
+const ORDENS = {
+  recentes: { coluna: 'criado_em', ascending: false },
+  'menor-preco': { coluna: 'preco', ascending: true },
+  'maior-preco': { coluna: 'preco', ascending: false },
+}
+
 // Confere se o texto tem o formato de um id do banco (uuid).
 // Recebe o id da rota.
 // Devolve true ou false. Assim um link quebrado vira "não encontrado", não erro.
@@ -48,13 +54,14 @@ function converterLista(linhas) {
   return (linhas || []).map((linha) => converterAnuncio(linha, agora, base))
 }
 
-// Lista os anúncios ativos da vitrine, do mais novo para o mais antigo.
-// Recebe { busca, categoria }: o texto digitado e o slug da categoria (ou "todos").
+// Lista os anúncios ativos da vitrine, na ordem escolhida.
+// Recebe { busca, categoria, ordem }: o texto digitado, o slug da categoria (ou "todos") e a ordem.
 // Devolve a lista de anúncios. O RLS deixa a pessoa logada ver os próprios pendentes,
 // por isso a consulta sempre pede status = 'ativo'.
 // Lança um Error se o banco não responder.
-export async function listarAnuncios({ busca = '', categoria = 'todos' } = {}) {
+export async function listarAnuncios({ busca = '', categoria = 'todos', ordem = 'recentes' } = {}) {
   exigirBanco()
+  const { coluna, ascending } = ORDENS[ordem] || ORDENS.recentes
 
   let consulta = obterSupabase().from('anuncios').select(COLUNAS_DA_VITRINE).eq('status', 'ativo')
 
@@ -70,7 +77,9 @@ export async function listarAnuncios({ busca = '', categoria = 'todos' } = {}) {
     consulta = consulta.ilike('busca_texto', `%${tirarAcentos(texto)}%`)
   }
 
-  const { data, error } = await consulta.order('criado_em', { ascending: false }).limit(LIMITE_DA_VITRINE)
+  const { data, error } = await consulta
+    .order(coluna, { ascending, nullsFirst: false })
+    .limit(LIMITE_DA_VITRINE)
 
   if (error) {
     throw new Error('Não foi possível carregar os anúncios. Tente de novo.')
