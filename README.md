@@ -32,9 +32,6 @@ Base do projeto e todos os requisitos obrigatórios: login, logout, esqueci minh
 
 ### Demetrius de moura
 
-### Demetrius de moura
-
-
 **Página Meus favoritos (`/favoritos`).** Antes a pessoa marcava o coração nos anúncios, mas não tinha onde ver os salvos. Agora ela abre **Favoritos** no cabeçalho ou no rodapé e vê todos os anúncios salvos em grade (1 coluna no celular, 2 no tablet e 3 no computador). Ao tirar o coração de um card, ele sai da lista na hora. Sem favoritos, aparece uma mensagem e o link **Ver a vitrine**. A página é só para quem entrou: o visitante vê o convite para entrar.
 
 
