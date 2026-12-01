@@ -30,9 +30,22 @@ O projeto começou individual. Com a autorização do professor, a equipe se jun
 
 Base do projeto e todos os requisitos obrigatórios: login, logout, esqueci minha senha, CRUD de anúncios, CRUD de categorias, destaques, TanStack Query, Zustand, Next Router, CSS responsivo e deploy na Vercel.
 
-### Demetrios
+### Demetrius de moura
 
-_(a preencher pelo Demetrios: página Meus favoritos)_
+### Demetrius de moura
+
+
+**Página Meus favoritos (`/favoritos`).** Antes a pessoa marcava o coração nos anúncios, mas não tinha onde ver os salvos. Agora ela abre **Favoritos** no cabeçalho ou no rodapé e vê todos os anúncios salvos em grade (1 coluna no celular, 2 no tablet e 3 no computador). Ao tirar o coração de um card, ele sai da lista na hora. Sem favoritos, aparece uma mensagem e o link **Ver a vitrine**. A página é só para quem entrou: o visitante vê o convite para entrar.
+
+
+- **TanStack Query:** `useAnunciosFavoritos` é um `useQuery` com os ids salvos na chave (tirou um coração, a lista é buscada de novo). O coração usa o `useMutation` do `useFavoritos`, com atualização otimista.
+- **Next Router:** rota nova `/favoritos` e links com `next/link`.
+- **CSS responsivo:** grade com `@media (min-width: 640px)` e `@media (min-width: 900px)`.
+
+
+Arquivos criados: `src/app/favoritos/page.jsx`, `src/components/MeusFavoritos.jsx`, `src/components/MeusFavoritos.css` e `src/hooks/useAnunciosFavoritos.js`.
+Arquivos alterados: `src/services/anuncios.js` (função `listarAnunciosPorIds`), `src/hooks/useFavoritos.js` (devolve também `ids`), `src/components/itensNavegacao.js` e `src/components/RodapeConta.jsx` (link **Favoritos**).
+
 
 ### James
 
@@ -140,17 +153,3 @@ O banco (tabelas, RLS, funções e a Edge Function da IA) é o do Projeto Integr
 | `npm run build` | Build de produção |
 | `npm run start` | Roda o build |
 | `npm run lint` | ESLint |
-
-### Demetrius de moura
-
-
-**Página Meus favoritos (`/favoritos`).** Antes a pessoa marcava o coração nos anúncios, mas não tinha onde ver os salvos. Agora ela abre **Favoritos** no cabeçalho ou no rodapé e vê todos os anúncios salvos em grade (1 coluna no celular, 2 no tablet e 3 no computador). Ao tirar o coração de um card, ele sai da lista na hora. Sem favoritos, aparece uma mensagem e o link **Ver a vitrine**. A página é só para quem entrou: o visitante vê o convite para entrar.
-
-
-- **TanStack Query:** `useAnunciosFavoritos` é um `useQuery` com os ids salvos na chave (tirou um coração, a lista é buscada de novo). O coração usa o `useMutation` do `useFavoritos`, com atualização otimista.
-- **Next Router:** rota nova `/favoritos` e links com `next/link`.
-- **CSS responsivo:** grade com `@media (min-width: 640px)` e `@media (min-width: 900px)`.
-
-
-Arquivos criados: `src/app/favoritos/page.jsx`, `src/components/MeusFavoritos.jsx`, `src/components/MeusFavoritos.css` e `src/hooks/useAnunciosFavoritos.js`.
-Arquivos alterados: `src/services/anuncios.js` (função `listarAnunciosPorIds`), `src/hooks/useFavoritos.js` (devolve também `ids`), `src/components/itensNavegacao.js` e `src/components/RodapeConta.jsx` (link **Favoritos**).
