@@ -188,3 +188,27 @@ export async function buscarWhatsappConfirmado(autorId) {
 
   return data.whatsapp_confirmado === true
 }
+
+// MEUS FAVORITOS (/favoritos): busca os anúncios que a pessoa marcou com o coração.
+// Recebe a lista de ids salvos (vem do useFavoritos).
+// Devolve a lista de anúncios ativos desses ids. Anúncio encerrado ou apagado não volta.
+// Lança um Error se o banco não responder.
+export async function listarAnunciosPorIds(ids) {
+  exigirBanco()
+
+  if (!ids.length) {
+    return []
+  }
+
+  const { data, error } = await obterSupabase()
+    .from('anuncios')
+    .select(COLUNAS_DA_VITRINE)
+    .in('id', ids)
+    .eq('status', 'ativo')
+
+  if (error) {
+    throw new Error('Não foi possível carregar os favoritos. Tente de novo.')
+  }
+
+  return converterLista(data)
+}

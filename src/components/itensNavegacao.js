@@ -20,6 +20,7 @@ export const LINKS_DO_CABECALHO = [
   { id: 'destaques', rotulo: 'Destaques', para: '/destaques' },
   { id: 'categorias', rotulo: 'Categorias', para: '/categorias' },
   { id: 'anuncios', rotulo: 'Meus anúncios', para: '/meus-anuncios' },
+  { id: 'favoritos', rotulo: 'Favoritos', para: '/favoritos' },
 ]
 
 // Descobre qual item corresponde à tela aberta, para pintar de verde.

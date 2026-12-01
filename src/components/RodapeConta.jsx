@@ -14,6 +14,7 @@ const LINKS_DO_VISITANTE = [
 // Links de quem já entrou. A equipe (moderador) ganha também o atalho das categorias.
 const LINKS_DE_QUEM_ENTROU = [
   { rotulo: 'Meus anúncios', para: '/meus-anuncios' },
+  { rotulo: 'Favoritos', para: '/favoritos' },
   { rotulo: 'Publicar anúncio', para: '/publicar' },
 ]
 
