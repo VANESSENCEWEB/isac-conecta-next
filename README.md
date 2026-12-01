@@ -50,7 +50,7 @@ Adicionei um seletor acessível para ordenar os anúncios por mais recentes, men
 
 ### Tauana
 
-_(a preencher pela Tauana: páginas 404, carregando e erro)_
+Páginas de 404, carregamento e erro do App Router, com tela de recuperação, skeleton acessível e estilos responsivos.
 
 ## 🔗 Links
 
