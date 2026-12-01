@@ -19,8 +19,8 @@
 
 - **Vanessa Lima**
 - **Demetrius de moura**
-- **James**
-- **Tauana**
+- **James Silva**
+- **Thawama Dantas**
 
 ## 🤝 Quem fez o quê
 
