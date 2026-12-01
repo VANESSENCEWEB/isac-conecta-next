@@ -46,7 +46,7 @@ Arquivos alterados: `src/services/anuncios.js` (função `listarAnunciosPorIds`)
 
 ### James
 
-_(a preencher pelo James: ordenar a vitrine)_
+Adicionei um seletor acessível para ordenar os anúncios por mais recentes, menor preço ou maior preço; anúncios sem preço ficam no fim. Arquivos criados: `src/components/OrdenarVitrine.jsx` e `src/components/OrdenarVitrine.css`. Arquivos modificados: `src/components/Vitrine.jsx`, `src/store/useFiltrosStore.js`, `src/services/anuncios.js` e `src/hooks/useAnuncios.js`.
 
 ### Tauana
 
