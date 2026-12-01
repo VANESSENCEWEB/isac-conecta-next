@@ -1,0 +1,142 @@
+/* =============================================================================
+   MEUS FAVORITOS (/favoritos)
+   Grade de cards: 1 coluna no celular, 2 no tablet e 3 no computador.
+   Cores e espaços vêm de src/styles/tokens.css. O card é o mesmo da vitrine
+   (CardAnuncio.css), então aqui só entra a página em volta dele.
+   ============================================================================= */
+
+.favoritos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--espaco-5) var(--lado) var(--espaco-8);
+}
+
+.favoritos__topo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.favoritos__titulo {
+  margin: 0;
+  color: var(--cor-texto-principal);
+  font-family: var(--fonte-titulo);
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.64px;
+}
+
+.favoritos__topo p {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--cor-texto-secundario);
+}
+
+.favoritos__subtitulo {
+  margin: 0 0 var(--espaco-3);
+  color: var(--cor-texto-principal);
+  font-family: var(--fonte-titulo);
+  font-size: 20px;
+  line-height: 26px;
+}
+
+/* minmax(0, 1fr), e não só 1fr: assim o card nunca passa da borda da tela no celular. */
+.favoritos__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espaco-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Enquanto a lista nova chega, a antiga fica um pouco apagada. */
+[aria-busy='true'] > .favoritos__grade {
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.favoritos__aviso {
+  color: var(--cor-texto-secundario);
+}
+
+.favoritos__aviso p {
+  margin: 0 0 var(--espaco-2);
+}
+
+.favoritos__tentar {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cor-texto-link);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.favoritos__tentar:focus-visible {
+  outline: 3px solid var(--cor-acao-principal);
+  outline-offset: 3px;
+}
+
+/* Sem favoritos: quadro tracejado, como o "nenhum destaque" da página /destaques. */
+.favoritos__vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-2);
+  padding: var(--espaco-8) var(--espaco-4);
+  border: 1.5px dashed var(--cor-borda-padrao);
+  border-radius: var(--raio-card);
+  background: var(--cor-fundo-superficie);
+  text-align: center;
+}
+
+.favoritos__vazio h2 {
+  margin: 0;
+  color: var(--cor-texto-principal);
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.favoritos__vazio p {
+  max-width: 40ch;
+  margin: 0 0 var(--espaco-2);
+  color: var(--cor-texto-secundario);
+}
+
+/* Tablet: 2 colunas. */
+@media (min-width: 640px) {
+  .favoritos__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Computador: 3 colunas e mais espaço entre os cards. */
+@media (min-width: 900px) {
+  .favoritos {
+    padding-top: var(--espaco-8);
+  }
+
+  .favoritos__titulo {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .favoritos__grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--espaco-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [aria-busy='true'] > .favoritos__grade {
+    transition: none;
+  }
+}
